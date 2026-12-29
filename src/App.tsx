@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 
-const API_URL = 'http://localhost:5000'
+const API_URL = 'https://hostel-swap-production.up.railway.app';
 
 type ApiCategory = {
   category_id: number
