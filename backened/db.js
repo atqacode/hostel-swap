@@ -1,12 +1,18 @@
-const { Pool } = require('pg');
 require('dotenv').config();
 
+const { Pool } = require('pg');
+
+if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is missing from Railway environment variables');
+}
+
+console.log('DATABASE_URL detected:', process.env.DATABASE_URL.startsWith('postgres'));
+
 const pool = new Pool({
-    user: process.env.DB_USER,
-    host: process.env.DB_HOST,
-    database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
+    }
 });
 
 module.exports = pool;
