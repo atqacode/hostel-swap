@@ -295,10 +295,15 @@ function Photo({
 }) {
   const [failed, setFailed] = useState<string>()
 
+  const base = import.meta.env.BASE_URL
+  const cleanSrc = src?.replace(/^\/+/, '')
+
   const imageSrc = src
     ? /^(data:|blob:|https?:\/\/)/i.test(src)
       ? src
-      : `${import.meta.env.BASE_URL}${src.replace(/^\/+/, '')}`
+      : cleanSrc?.startsWith(base.replace(/^\/+/, ''))
+        ? `/${cleanSrc}`
+        : `${base}${cleanSrc}`
     : undefined
 
   return imageSrc && failed !== imageSrc ? (
