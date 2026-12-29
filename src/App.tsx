@@ -146,7 +146,8 @@ const defaultCategories = [
   'Other',
 ]
 
-const asset = (file: string) => `/assets/${file}`
+const asset = (file: string) =>
+  `${import.meta.env.BASE_URL}assets/${file}`
 
 const nav = [
   ['Home', 'home'],
@@ -294,12 +295,18 @@ function Photo({
 }) {
   const [failed, setFailed] = useState<string>()
 
-  return src && failed !== src ? (
+  const imageSrc = src
+    ? /^(data:|blob:|https?:\/\/)/i.test(src)
+      ? src
+      : `${import.meta.env.BASE_URL}${src.replace(/^\/+/, '')}`
+    : undefined
+
+  return imageSrc && failed !== imageSrc ? (
     <img
-      src={src}
+      src={imageSrc}
       alt={alt}
       className={`block object-cover ${className}`}
-      onError={() => setFailed(src)}
+      onError={() => setFailed(imageSrc)}
     />
   ) : (
     <div
